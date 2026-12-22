@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Потолок.рф</title>
+<meta name="description" content="">
+<style>
+:root{--c:#e85d1a;--c2:#c94a0f;--dark:#16181c;--muted:#6b7280;--bg:#f6f5f2;--r:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;color:var(--dark);background:var(--bg);line-height:1.5;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+.demo{background:#000;color:#ffcfb3;font-size:13px;text-align:center;padding:7px 12px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #eee}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:16px}
+.logo{font-weight:800;font-size:21px;letter-spacing:-.4px;white-space:nowrap}.logo span{color:var(--c)}
+nav a{margin:0 11px;color:#4b5563;font-size:15px}nav a:hover{color:var(--dark)}
+.hright{display:flex;align-items:center;gap:14px}.hphone{font-weight:700;white-space:nowrap}.hphone small{display:block;font-weight:400;color:var(--muted);font-size:12px;text-align:right}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--c);color:#fff;border:0;border-radius:12px;padding:15px 24px;font-weight:700;font-size:16px;cursor:pointer;transition:.15s;font-family:inherit}
+.btn:hover{background:var(--c2);transform:translateY(-1px)}.btn.ghost{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.35)}.btn.wa{background:#25d366}.btn.tg{background:#2aabee}.btn.sm{padding:10px 16px;font-size:14px}
+.hero{position:relative;color:#fff;padding:90px 0 96px;background:#1c1f24 center/cover no-repeat;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,15,18,.92) 0%,rgba(14,15,18,.75) 45%,rgba(14,15,18,.35) 100%)}
+.hero.noimg{background:linear-gradient(120deg,#16181c,#2b2f36 60%,#40291b)}
+.hero .wrap{position:relative}
+.hero h1{font-size:50px;line-height:1.08;letter-spacing:-1.2px;max-width:700px}
+.hero p.lead{font-size:19px;color:#e5e7eb;max-width:580px;margin:20px 0 30px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:24px}
+.badge{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:7px 14px;font-size:14px;backdrop-filter:blur(4px)}.badge b{color:#ffc107}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:-46px;position:relative;z-index:2}
+.fact{background:#fff;border-radius:var(--r);padding:20px 22px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+.fact b{display:block;font-size:26px;color:var(--c);letter-spacing:-.5px}.fact span{color:var(--muted);font-size:14px}
+section{padding:80px 0}
+h2{font-size:36px;letter-spacing:-.7px;line-height:1.15;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:36px;font-size:17px;max-width:640px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:#fff;border-radius:var(--r);padding:26px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.card h3{font-size:18px;margin-bottom:6px;line-height:1.3}.card p{color:var(--muted);font-size:15px}
+.price{margin-top:14px;font-weight:700;color:var(--c)}
+.ico{width:46px;height:46px;border-radius:12px;background:#fdeee6;display:grid;place-items:center;margin-bottom:16px}
+.ico svg{width:24px;height:24px;stroke:var(--c);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:12px}
+.gal a{border-radius:12px;overflow:hidden;position:relative;background:#ddd}
+.gal a:first-child{grid-column:span 2;grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:.4s}.gal a:hover img{transform:scale(1.05)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;cursor:zoom-out}.lb img{max-width:92vw;max-height:88vh;border-radius:8px}
+.quiz{background:var(--dark);color:#fff;border-radius:24px;padding:44px;display:grid;grid-template-columns:1fr 1.25fr;gap:40px}
+.quiz h2{color:#fff}.quiz .sub{color:#9ca3af}
+.qbar{height:6px;background:#2c3038;border-radius:9px;overflow:hidden;margin-bottom:22px}.qbar i{display:block;height:100%;background:var(--c);transition:.3s}
+.qstep h3{font-size:22px;margin-bottom:18px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{background:#22262d;border:1.5px solid #343944;border-radius:12px;padding:15px 16px;cursor:pointer;font-size:15px;transition:.15s;color:#fff;text-align:left;font-family:inherit}
+.opt:hover{border-color:var(--c);background:#2a2420}
+.qstep{display:none}.qstep.on{display:block}
+.quiz input{width:100%;padding:15px;border-radius:12px;border:1.5px solid #343944;background:#22262d;color:#fff;font-size:16px;margin-bottom:10px;font-family:inherit}
+.gift{margin-top:24px;background:#22262d;border-radius:14px;padding:16px 18px;font-size:15px;color:#d1d5db}.gift b{color:#ffb48a}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.steps{counter-reset:s}.step{position:relative;padding-top:58px}
+.step:before{counter-increment:s;content:"0" counter(s);position:absolute;left:26px;top:22px;font-weight:800;font-size:24px;color:var(--c)}
+.review{display:flex;flex-direction:column;gap:12px}.stars{color:#ffb400;letter-spacing:2px}
+.who{font-weight:700;font-size:15px}.when{color:var(--muted);font-size:13px}
+.rate{display:inline-flex;align-items:center;gap:14px;background:#fff;border-radius:14px;padding:14px 20px;margin-bottom:30px;box-shadow:0 1px 3px rgba(0,0,0,.06)}.rate b{font-size:30px}
+details{background:#fff;border-radius:14px;padding:20px 24px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+summary{font-weight:700;cursor:pointer;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}summary:after{content:"+";color:var(--c);font-size:22px;line-height:1}details[open] summary:after{content:"–"}
+details p{color:var(--muted);margin-top:10px}
+.contacts{display:grid;grid-template-columns:1fr 1.2fr;gap:24px}
+.map{border-radius:var(--r);overflow:hidden;min-height:380px;background:#e5e7eb}.map iframe{width:100%;height:100%;min-height:380px;border:0}
+form{display:grid;gap:12px}
+form input,form textarea{width:100%;padding:14px;border:1.5px solid #ddd;border-radius:12px;font-size:16px;font-family:inherit}
+.ok{display:none;background:#e7f7ec;color:#166534;border-radius:12px;padding:14px;font-weight:600}
+footer{background:var(--dark);color:#9ca3af;padding:32px 0;font-size:14px}
+.float{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:10px;z-index:40}
+.float a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,0,0,.25);color:#fff}
+.float svg{width:28px;height:28px;fill:#fff}
+@media(max-width:900px){nav{display:none}.hero{padding:60px 0 80px}.hero h1{font-size:34px}.facts{grid-template-columns:1fr 1fr}.quiz,.contacts{grid-template-columns:1fr}.quiz{padding:28px 22px}.gal{grid-template-columns:1fr 1fr;grid-auto-rows:150px}.hphone{display:none}h2{font-size:28px}.opts{grid-template-columns:1fr}section{padding:60px 0}}
+</style>
+</head>
+<body>
+<!--
+  ШАБЛОН САЙТА ДЛЯ РЕМОНТНЫХ КОМПАНИЙ (v2)
+  Под нового клиента меняй только объект CONFIG внизу файла.
+  Фото: id из ссылок Яндекс Карт (avatars.mds.yandex.net/get-altay/<ЭТО>/...)
+  Заявки: впиши tgBot и tgChat — и заявки с сайта и квиза будут приходить в Telegram.
+-->
+<div class="demo" id="demoBar"></div>
+<header><div class="wrap">
+  <a href="#" class="logo" id="logo"></a>
+  <nav><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#quiz">Расчёт</a><a href="#reviews">Отзывы</a><a href="#contacts">Контакты</a></nav>
+  <div class="hright"><a class="hphone" id="hphone"></a><a class="btn sm" href="#quiz">Рассчитать</a></div>
+</div></header>
+
+<div class="hero" id="hero"><div class="wrap">
+  <div class="badges" id="badges"></div>
+  <h1 id="h1"></h1>
+  <p class="lead" id="lead"></p>
+  <div class="cta"><a class="btn" href="#quiz">Рассчитать стоимость</a><a class="btn ghost" id="ctaCall"></a></div>
+</div></div>
+<div class="wrap"><div class="facts" id="facts"></div></div>
+
+<section id="services"><div class="wrap">
+  <h2 id="servH"></h2><p class="sub" id="servSub"></p>
+  <div class="grid" id="servGrid"></div>
+</div></section>
+
+<section id="works" style="background:#fff"><div class="wrap">
+  <h2>Наши работы</h2><p class="sub">Реальные объекты — фото с нашей карточки на Яндекс Картах</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="quiz"><div class="wrap"><div class="quiz">
+  <div>
+    <h2>Узнайте стоимость за 1 минуту</h2>
+    <p class="sub">Ответьте на 4 вопроса — пришлём расчёт в WhatsApp или перезвоним.</p>
+    <div class="gift" id="gift"></div>
+  </div>
+  <div>
+    <div class="qbar"><i id="qbar"></i></div>
+    <div id="qsteps"></div>
+  </div>
+</div></div></section>
+
+<section style="background:#fff"><div class="wrap">
+  <h2>Почему нам доверяют</h2><p class="sub">Без сюрпризов в смете и сорванных сроков</p>
+  <div class="trust" id="trust"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Как мы работаем</h2><p class="sub">От звонка до сдачи объекта</p>
+  <div class="grid steps" id="steps"></div>
+</div></section>
+
+<section id="reviews" style="background:#fff"><div class="wrap">
+  <h2>Отзывы клиентов</h2>
+  <div class="rate" id="rate"></div>
+  <div class="grid" id="revGrid"></div>
+</div></section>
+
+<section><div class="wrap" style="max-width:860px">
+  <h2>Частые вопросы</h2><p class="sub">Если не нашли ответ — позвоните, объясним.</p>
+  <div id="faq"></div>
+</div></section>
+
+<section id="contacts" style="background:#fff"><div class="wrap">
+  <h2 id="formH"></h2><p class="sub">Перезвоним в рабочее время в течение 15 минут</p>
+  <div class="contacts">
+    <div class="card" style="background:var(--bg)">
+      <form id="form">
+        <input required placeholder="Ваше имя" name="name">
+        <input required placeholder="Телефон" name="phone" type="tel">
+        <textarea rows="3" placeholder="Что нужно сделать? (необязательно)" name="msg"></textarea>
+        <button class="btn" type="submit">Отправить заявку</button>
+        <div class="ok" id="ok">Спасибо! Заявка отправлена, скоро свяжемся.</div>
+      </form>
+      <div style="margin-top:22px;font-size:15px;line-height:1.9" id="contactInfo"></div>
+      <div class="cta" style="margin-top:14px" id="messengers"></div>
+    </div>
+    <div class="map" id="map"></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap" id="foot"></div></footer>
+<div class="float" id="float"></div>
+<div class="lb" id="lb"><img id="lbimg" alt=""></div>
+
+<script>
+const CONFIG = {
+  demoFor: "Демо-версия",
+  name: "Название компании", short: "Ремонт", short2: "Pro",
+  city: "Москве", region: "Москве и области",
+  phone: "+7 (900) 000-00-00", whatsapp: "", telegram: "",
+  address: "Москва, ул. Примерная, 1", hours: "Ежедневно 9:00–20:00",
+  yandexOrgId: "", rating: "5,0", ratingCount: 0,
+  photos: [],                         // id фото с Яндекс Карт; первое — фон шапки
+  h1: "Ремонт квартир под ключ без нервов и переплат",
+  lead: "Смета фиксируется в договоре, свои бригады, отчёты по этапам. Вы принимаете готовый результат.",
+  badges: ["Работа по договору", "Бесплатный выезд на замер"],
+  facts: [["5,0","рейтинг на Яндекс Картах"],["24/7","на связи в мессенджерах"],["0 ₽","замер и смета"],["100%","работ по договору"]],
+  servH: "Что мы делаем",
+  services: [ {t:"Ремонт под ключ", d:"От демонтажа до уборки", p:""} ],
+  quiz: [
+    {q:"Какой объект?", a:["Квартира в новостройке","Вторичное жильё","Дом / коттедж","Офис или коммерция"]},
+    {q:"Какой ремонт нужен?", a:["Косметический","Капитальный","Под ключ с дизайном","Отдельные работы"]},
+    {q:"Площадь объекта?", a:["До 40 м²","40–70 м²","70–120 м²","Больше 120 м²"]},
+    {q:"Когда планируете начать?", a:["Как можно скорее","В течение месяца","Через 1–3 месяца","Пока присматриваюсь"]},
+  ],
+  gift: "<b>Бонус:</b> бесплатный выезд мастера и смета в день замера.",
+  trust: [
+    ["Договор и смета","Стоимость и сроки фиксируются до начала работ"],
+    ["Поэтапная оплата","Платите за принятые этапы, а не всё вперёд"],
+    ["Отчёты с объекта","Фото и видео по ходу работ в мессенджер"],
+    ["Своя бригада","Мастера с опытом, без случайных людей"],
+  ],
+  steps: [["Заявка","Звоните, пишите или пройдите расчёт на сайте"],["Замер","Мастер приезжает, смотрит объект, считает"],["Смета и договор","Фиксируем цену, сроки и этапы"],["Работы и сдача","Отчёты по этапам, приёмка, уборка"]],
+  faq: [
+    ["Сколько стоит замер?","Выезд на замер и составление сметы — бесплатно."],
+    ["Может ли цена вырасти в процессе?","Стоимость фиксируется в смете. Если по ходу работ появятся новые задачи, согласуем их с вами заранее."],
+    ["Помогаете с материалами?","Да, подскажем, что выбрать под ваш бюджет, и можем сами закупить и привезти материалы."],
+    ["Как происходит оплата?","Поэтапно: вы оплачиваете работы после приёмки каждого этапа."],
+  ],
+  reviews: [],
+  tgBot: "", tgChat: "",
+};
+
+/* ---------- ниже ничего менять не нужно ---------- */
+const OVR={
+ "demoFor": "Демо-версия сайта для «Потолок.рф». Фото и отзывы взяты с вашей карточки на Яндекс Картах. Любые тексты поменяем за 10 минут.",
+ "name": "Потолок.рф",
+ "short": "Потолок.",
+ "short2": "рф",
+ "city": "Уфе",
+ "region": "Уфе и Башкирии",
+ "phone": "+7 (347) 223-22-01",
+ "whatsapp": "79872542201",
+ "telegram": "",
+ "address": "Уфа, ул. 50 лет СССР, 39/1",
+ "hours": "Ежедневно, круглосуточно",
+ "yandexOrgId": "1805959844",
+ "rating": "5,0",
+ "ratingCount": 106,
+ "photos": [
+  "212783/2a00000185e7fbce90934ce11600c8a91b65",
+  "758053/2a00000185e7c115ad1d8006bccdcf293e7c",
+  "1633000/2a00000185e7c11898fa60dc31233ca2b92a",
+  "7456447/2a00000185e7c11924a2632a3c8b6ccd1656",
+  "1007082/2a00000185e7c11665be9c0c0cdfcc124973",
+  "1420183/2a00000185e7c11604328d9dae7daec5e8be",
+  "1909414/2a00000185e7c1171b5fc82369c146b017ad",
+  "228191/2a00000185e7c1197dfad5f9c803340a7433"
+ ],
+ "h1": "Натяжные потолки в Уфе — монтаж за 1 день",
+ "lead": "Замер, изготовление и монтаж без пыли и грязи. Матовые, глянцевые, парящие потолки и световые линии.",
+ "badges": [
+  "Работа по договору",
+  "Бесплатный выезд"
+ ],
+ "facts": [
+  [
+   "5,0",
+   "рейтинг на Яндекс Картах"
+  ],
+  [
+   "106",
+   "оценок от клиентов"
+  ],
+  [
+   "0 ₽",
+   "выезд и оценка"
+  ],
+  [
+   "24/7",
+   "на связи"
+  ]
+ ],
+ "servH": "Какие потолки делаем",
+ "services": [
+  {
+   "t": "Классические натяжные потолки",
+   "d": "Матовые, глянцевые, сатиновые",
+   "p": ""
+  },
+  {
+   "t": "Световые линии",
+   "d": "Встроенные LED-линии любой формы",
+   "p": ""
+  },
+  {
+   "t": "Парящие и теневые потолки",
+   "d": "Подсветка по периметру, теневой профиль",
+   "p": ""
+  },
+  {
+   "t": "Слив воды и замена полотна",
+   "d": "Приедем после затопления и спасём потолок",
+   "p": ""
+  }
+ ],
+ "gift": "<b>Бонус:</b> бесплатный замер с образцами полотен на дому.",
+ "reviews": [
+  {
+   "who": "Gulya68",
+   "when": "18 ноября 2026",
+   "text": "Добрый день! Хочу выразить огромную благодарность руководителю бригады по монтажу натяжных потолков Константину и его супер бригаде! Обращаемся по рекомендации сестры. Год назад обращались, делали потолки в ванной, туалете и кухне. Сейчас настало время…"
+  },
+  {
+   "who": "Рамиля Г.",
+   "when": "7 августа 2026",
+   "text": "Огромное спасибо мастеру Константину за потолки в нашей квартире 60 кв. м! 👏 Позвонили ему в среду вечером, он сразу назвал цену по телефону и через 20 минут уже был у нас на замере — финальная сумма почти не изменилась. В четверг утром Константин уже…"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Где нужен потолок?",
+   "a": [
+    "Квартира",
+    "Дом / дача",
+    "Офис",
+    "Другое"
+   ]
+  },
+  {
+   "q": "Сколько комнат?",
+   "a": [
+    "1",
+    "2",
+    "3",
+    "4 и больше"
+   ]
+  },
+  {
+   "q": "Какой потолок интересует?",
+   "a": [
+    "Матовый / глянцевый",
+    "Со световыми линиями",
+    "Парящий / теневой",
+    "Пока не знаю"
+   ]
+  },
+  {
+   "q": "Когда нужен монтаж?",
+   "a": [
+    "Срочно",
+    "В течение месяца",
+    "Через 1–3 месяца",
+    "Присматриваюсь"
+   ]
+  }
+ ]
+};Object.assign(CONFIG,OVR);
+const C=CONFIG,$=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const img=(id,s)=>"https://avatars.mds.yandex.net/get-altay/"+id+"/"+(s||"XXL");
+const tel="tel:+"+C.phone.replace(/\D/g,"").replace(/^8(?=\d{10}$)/,"7");
+document.title=C.name+" — ремонт в "+C.city;
+document.querySelector('meta[name=description]').content=C.lead;
+$("demoBar").textContent=C.demoFor; if(!C.demoFor)$("demoBar").remove();
+$("logo").innerHTML=esc(C.short)+"<span>"+esc(C.short2)+"</span>";
+$("hphone").innerHTML=esc(C.phone)+"<small>"+esc(C.hours)+"</small>";$("hphone").href=tel;
+$("ctaCall").textContent=C.phone;$("ctaCall").href=tel;
+$("h1").textContent=C.h1;$("lead").textContent=C.lead;
+if(C.photos.length)$("hero").style.backgroundImage="url("+img(C.photos[0])+")";else $("hero").classList.add("noimg");
+const b=C.badges.map(esc);if(C.ratingCount)b.unshift("<b>★ "+esc(C.rating)+"</b> · "+C.ratingCount+" оценок на Яндекс Картах");
+$("badges").innerHTML=b.map(x=>'<span class="badge">'+x+'</span>').join("");
+$("facts").innerHTML=C.facts.map(f=>'<div class="fact"><b>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>').join("");
+const icons=['<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>','<path d="M4 20l4-1 11-11-3-3L5 16l-1 4zM14 6l3 3"/>','<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3zM6 12V5a2 2 0 0 1 4 0"/>','<path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/>','<path d="M3 3h18v18H3zM3 9h18M9 21V9"/>','<path d="M2 12h20M12 2v20"/>','<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/>','<path d="M20 7L9 18l-5-5"/>'];
+$("servH").textContent=C.servH;$("servSub").textContent="Работаем в "+C.region;
+$("servGrid").innerHTML=C.services.map((s,i)=>'<div class="card"><div class="ico"><svg viewBox="0 0 24 24">'+icons[i%icons.length]+'</svg></div><h3>'+esc(s.t)+'</h3><p>'+esc(s.d)+'</p>'+(s.p?'<div class="price">'+esc(s.p)+'</div>':'')+'</div>').join("");
+const gp=C.photos.slice(C.photos.length>4?1:0,9);
+if(gp.length<3)$("works").remove();else $("gal").innerHTML=gp.map(p=>'<a href="'+img(p)+'"><img loading="lazy" src="'+img(p,"L")+'" alt="Наша работа"></a>').join("");
+document.querySelectorAll(".gal a").forEach(a=>a.onclick=e=>{e.preventDefault();$("lbimg").src=a.href;$("lb").style.display="flex"});$("lb").onclick=()=>$("lb").style.display="none";
+/* квиз */
+const ans=[];const N=C.quiz.length;
+$("qsteps").innerHTML=C.quiz.map((s,i)=>'<div class="qstep'+(i?'':' on')+'" data-i="'+i+'"><h3>'+(i+1)+'. '+esc(s.q)+'</h3><div class="opts">'+s.a.map(a=>'<button type="button" class="opt">'+esc(a)+'</button>').join("")+'</div></div>').join("")+
+ '<div class="qstep" data-i="'+N+'"><h3>Куда прислать расчёт?</h3><input id="qn" placeholder="Ваше имя"><input id="qp" type="tel" placeholder="Телефон или WhatsApp"><button class="btn" id="qsend" type="button" style="width:100%">Получить расчёт</button><div class="ok" id="qok" style="margin-top:12px">Готово! Свяжемся с вами в ближайшее время.</div></div>';
+const go=i=>{document.querySelectorAll(".qstep").forEach(s=>s.classList.toggle("on",+s.dataset.i===i));$("qbar").style.width=(i/N*100)+"%"};go(0);
+document.querySelectorAll(".opt").forEach(o=>o.onclick=()=>{const i=+o.closest(".qstep").dataset.i;ans[i]=o.textContent;go(i+1)});
+$("gift").innerHTML=C.gift;
+$("trust").innerHTML=C.trust.map((t,i)=>'<div class="card"><div class="ico"><svg viewBox="0 0 24 24">'+icons[[7,4,6,0][i%4]]+'</svg></div><h3>'+esc(t[0])+'</h3><p>'+esc(t[1])+'</p></div>').join("");
+$("steps").innerHTML=C.steps.map(s=>'<div class="card step"><h3>'+esc(s[0])+'</h3><p>'+esc(s[1])+'</p></div>').join("");
+if(C.ratingCount)$("rate").innerHTML='<b>'+esc(C.rating)+'</b><div><div class="stars">★★★★★</div><div class="when">'+C.ratingCount+' оценок на Яндекс Картах</div></div>';else $("rate").remove();
+if(!C.reviews.length)$("reviews").remove();
+$("revGrid").innerHTML=C.reviews.map(r=>'<div class="card review"><div class="stars">★★★★★</div><p>'+esc(r.text)+'</p><div><div class="who">'+esc(r.who)+'</div><div class="when">'+esc(r.when)+' · Яндекс Карты</div></div></div>').join("");
+$("faq").innerHTML=C.faq.map(f=>'<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>').join("");
+$("formH").textContent="Оставьте заявку — "+C.gift.replace(/<[^>]+>/g,"").replace(/^Бонус:\s*/,"").replace(/\.$/,"").toLowerCase();
+$("contactInfo").innerHTML="📍 "+esc(C.address)+"<br>🕘 "+esc(C.hours)+'<br>📞 <a href="'+tel+'"><b>'+esc(C.phone)+"</b></a>";
+const m=[];if(C.whatsapp)m.push('<a class="btn wa" href="https://wa.me/'+esc(C.whatsapp)+'">Написать в WhatsApp</a>');if(C.telegram)m.push('<a class="btn tg" href="https://t.me/'+esc(C.telegram)+'">Telegram</a>');$("messengers").innerHTML=m.join("");
+$("map").innerHTML=C.yandexOrgId?'<iframe src="https://yandex.ru/map-widget/v1/?oid='+encodeURIComponent(C.yandexOrgId)+'&z=15" loading="lazy" allowfullscreen></iframe>':'';
+const waI='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+const phI='<svg viewBox="0 0 24 24"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg>';
+$("float").innerHTML=(C.whatsapp?'<a style="background:#25d366" href="https://wa.me/'+esc(C.whatsapp)+'" aria-label="WhatsApp">'+waI+'</a>':'')+'<a style="background:var(--c)" href="'+tel+'" aria-label="Позвонить">'+phI+'</a>';
+$("foot").textContent="© "+new Date().getFullYear()+" "+C.name+" · "+C.address+" · "+C.phone;
+async function send(text){if(!C.tgBot||!C.tgChat)return;try{await fetch("https://api.telegram.org/bot"+C.tgBot+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:C.tgChat,text})})}catch(e){}}
+$("form").onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);send("Заявка с сайта\nИмя: "+f.get("name")+"\nТелефон: "+f.get("phone")+"\n"+f.get("msg"));$("ok").style.display="block";e.target.reset()};
+$("qsend").onclick=()=>{if(!$("qp").value.trim()){$("qp").focus();return}send("Заявка из квиза\n"+C.quiz.map((s,i)=>s.q+" "+(ans[i]||"—")).join("\n")+"\nИмя: "+$("qn").value+"\nТелефон: "+$("qp").value);$("qok").style.display="block";$("qbar").style.width="100%"};
+</script>
+</body>
+</html>
